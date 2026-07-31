@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="ExtractorMaui.Popups.EmailPickerPopup"
+               Background="Black"
+               CanBeDismissedByTappingOutsideOfPopup="True">
+
+    <VerticalStackLayout Padding="20" Spacing="12" WidthRequest="600" BackgroundColor="Black">
+
+        <Label Text="Destinatarios de correo" FontSize="18" FontAttributes="Bold"/>
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Entry x:Name="EmailEntry" Placeholder="ejemplo@correo.com" Grid.Column="0"/>
+            <Button Text="Agregar" Clicked="OnAddClicked" Grid.Column="1"/>
+        </Grid>
+
+        <Label x:Name="ErrorLabel" TextColor="Red" FontSize="12"/>
+        <Label x:Name="CounterLabel" FontSize="13" TextColor="Gray"/>
+
+        <CollectionView x:Name="EmailCollectionView" HeightRequest="200">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10,6" ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding .}" VerticalOptions="Center" Grid.Column="0"/>
+                        <Button Text="✕" CommandParameter="{Binding .}"
+                                Clicked="OnRemoveClicked" Grid.Column="1"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout HorizontalOptions="End" Spacing="8">
+            <Button Text="Cancelar" Clicked="OnCancelClicked"/>
+            <Button Text="Guardar" Clicked="OnSaveClicked"/>
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</toolkit:Popup>

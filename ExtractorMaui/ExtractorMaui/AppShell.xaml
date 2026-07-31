@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell 
+    x:Class="ExtractorMaui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:ExtractorMaui.Pages"
+    xmlns:services="clr-namespace:ExtractorMaui.Services"
+    xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.NavBarIsVisible="False"
+    Title="ExtractorMaui">
+
+    <Shell.FlyoutContent>
+        <VerticalStackLayout Padding="15" Spacing="10" BackgroundColor="#2D2D2D">
+
+            <Label Text="Extractor VBS" FontSize="20" FontAttributes="Bold" TextColor="White" Margin="0,0,0,10"/>
+            <Label Text="Timers" TextColor="Gray" FontSize="12"/>
+
+            <!-- VBS -->
+            <Border BackgroundColor="#3498db" Padding="12,6" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label x:Name="VbsLabel" Text="{Binding VbsSeconds, StringFormat='VBS: {0}s'}" TextColor="White" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="II" Clicked="ToggleVbs" BackgroundColor="#2980b9" CornerRadius="5" HeightRequest="30" WidthRequest="30" Padding="0" FontSize="12" TextColor="White"/>
+                </Grid>
+            </Border>
+
+            <!-- Move -->
+            <Border BackgroundColor="#2ecc71" Padding="12,6" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label x:Name="MoveLabel" Text="{Binding MoveSeconds, StringFormat='Move: {0}s'}" TextColor="White" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="II" Clicked="ToggleMove" BackgroundColor="#1f9e5a" CornerRadius="5" HeightRequest="30" WidthRequest="30" Padding="0" FontSize="12" TextColor="White"/>
+                </Grid>
+            </Border>
+
+            <!-- Correos -->
+            <Border BackgroundColor="#e67e22" Padding="12,6" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label x:Name="EmailsLabel" Text="{Binding EmailsSeconds, StringFormat='Correos: {0}s'}" TextColor="White" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="II" Clicked="ToggleEmails" BackgroundColor="#b85e1e" CornerRadius="5" HeightRequest="30" WidthRequest="30" Padding="0" FontSize="12" TextColor="White"/>
+                </Grid>
+            </Border>
+
+            <!-- Checklist -->
+            <Border BackgroundColor="#9b59b6" Padding="12,6" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label x:Name="CheckLabel" Text="{Binding CheckSeconds, StringFormat='Check: {0}s'}" TextColor="White" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="II" Clicked="ToggleCheck" BackgroundColor="#7640a0" CornerRadius="5" HeightRequest="30" WidthRequest="30" Padding="0" FontSize="12" TextColor="White"/>
+                </Grid>
+            </Border>
+
+            <!-- Borrar -->
+            <Border BackgroundColor="#e74c3c" Padding="12,6" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label x:Name="DeleteLabel" Text="{Binding DeleteSeconds, StringFormat='Borrar: {0}s'}" TextColor="White" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="II" Clicked="ToggleDelete" BackgroundColor="#b8373a" CornerRadius="5" HeightRequest="30" WidthRequest="30" Padding="0" FontSize="12" TextColor="White"/>
+                </Grid>
+            </Border>
+            
+            <!-- Smartsheet -->
+            <Border BackgroundColor="Brown" Padding="12,6" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label x:Name="SmartsheetLabel" Text="{Binding SmartsheetSeconds, StringFormat='Smartsheet: {0}s'}" TextColor="White" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="II" Clicked="ToggleSmartsheet" BackgroundColor="SaddleBrown" CornerRadius="5" HeightRequest="30" WidthRequest="30" Padding="0" FontSize="12" TextColor="White"/>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </Shell.FlyoutContent>
+
+    <TabBar>
+        <Tab Title="VBS">
+            <ShellContent ContentTemplate="{DataTemplate pages:VBS}" Route="VBS"/>
+        </Tab>
+        <Tab Title="Move">
+            <ShellContent ContentTemplate="{DataTemplate pages:Move}" Route="Move"/>
+        </Tab>
+        <Tab Title="Email">
+            <ShellContent ContentTemplate="{DataTemplate pages:Email}" Route="Email"/>
+        </Tab>
+        <Tab Title="Logs">
+            <ShellContent ContentTemplate="{DataTemplate pages:Logs}" Route="Logs"/>
+        </Tab>
+    </TabBar>
+
+</Shell>

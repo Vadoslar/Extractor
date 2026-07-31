@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ExtractorMaui/ExtractorMaui.WinUI/ExtractorMaui.WinUI.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="ExtractorMaui/ExtractorMaui/ExtractorMaui.csproj" />
+</Solution>

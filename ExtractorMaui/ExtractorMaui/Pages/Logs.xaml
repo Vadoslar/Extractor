@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
+             x:Class="ExtractorMaui.Pages.Logs"
+             Title="Logs">
+
+    <Grid RowDefinitions="50,50,*" Padding="10">
+        <Grid Grid.Row="0" 
+          ColumnDefinitions="*,*,200,100,100,120"
+          BackgroundColor="#2D2D2D"
+          ColumnSpacing="10">
+            <Border Grid.Column="0" Stroke="#555555" StrokeThickness="1" BackgroundColor="Transparent"/>
+            <Border Grid.Column="2" Stroke="#555555" StrokeThickness="1" BackgroundColor="Transparent"/>
+            <Border Grid.Column="3" Stroke="#555555" StrokeThickness="1" BackgroundColor="Transparent"/>
+
+            <Entry x:Name="Description"
+                   Grid.Column="0"
+                   Placeholder="Descripcion"
+                   TextChanged="SearchbyDescription"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Fill"/>
+
+            <DatePicker x:Name="DatePicker"
+                    Grid.Column="1"
+                    VerticalOptions="Center"
+                    DateSelected="SearchbyDate"
+                    HorizontalOptions="Center"/>
+
+            <Entry x:Name="IP"
+                   Grid.Column="2"
+                   Placeholder="IP"
+                   TextChanged="SearchbyIP"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Fill"/>
+
+            <Picker x:Name="OSPicker"
+                    Grid.Column="3"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="SearchbyOS"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Fill" />
+
+            <Picker x:Name="ProcesoPicker"
+                    Grid.Column="4"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="SearchbyProcess"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Fill" />
+
+            <Picker x:Name="EstatusPicker"
+                    Grid.Column="5"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="SearchbyStatus"
+                    VerticalOptions="Center"
+                    SelectedItem=""
+                    HorizontalOptions="Fill" />
+
+        </Grid>
+
+        <Grid Grid.Row="1" 
+          ColumnDefinitions="*,*,200,100,100,120"
+          BackgroundColor="#2D2D2D" Padding="5"
+              ColumnSpacing="10">
+            <Label Grid.Column="0" Text="Descripcion" Style="{StaticResource HeaderLabel}"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"/>
+            <Label Grid.Column="1" Text="Fecha" Style="{StaticResource HeaderLabel}"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"/>
+            <Label Grid.Column="2" Text="IP" Style="{StaticResource HeaderLabel}"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"/>
+            <Label Grid.Column="3" Text="OS" Style="{StaticResource HeaderLabel}"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"/>
+            <Label Grid.Column="4" Text="Proceso" Style="{StaticResource HeaderLabel}"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"/>
+            <Label Grid.Column="5" Text="Estatus" Style="{StaticResource HeaderLabel}"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"/>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <CollectionView x:Name="LogsCollection"
+                        ItemsSource="{Binding LogsFiles}"
+                        IsVisible="False">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,*,200,100,100,120"
+                          Padding="5" RowSpacing="0"
+                          Loaded="OnRowLoaded"
+                          ColumnSpacing="10">
+                            
+                            <Border Grid.Column="0" Stroke="#555555" StrokeThickness="4" BackgroundColor="Transparent"/>
+                            <Border Grid.Column="0">
+                                <Label Grid.Column="0"
+                                  Text="{Binding Action, Mode=TwoWay}"
+                                  VerticalOptions="Center"
+                                  HorizontalOptions="Center"
+                                  Margin="5"/>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="SUCCESS">
+                                        <Setter Property="BackgroundColor" Value="Green"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="ERROR">
+                                        <Setter Property="BackgroundColor" Value="Red"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                            
+                            <Border Grid.Column="1" Stroke="#555555" StrokeThickness="4" BackgroundColor="Transparent"/>
+                            <Border Grid.Column="1">
+                                <Label Grid.Column="1"
+                                   Text="{Binding Date, Mode=TwoWay}"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   Margin="5"/>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="SUCCESS">
+                                        <Setter Property="BackgroundColor" Value="Green"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="ERROR">
+                                        <Setter Property="BackgroundColor" Value="Red"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                            
+                            <Border Grid.Column="2" Stroke="#555555" StrokeThickness="4" BackgroundColor="Transparent"/>
+                            <Border Grid.Column="2">
+                                <Label Grid.Column="2"
+                                   Text="{Binding IP, Mode=TwoWay}"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   Margin="5"/>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="SUCCESS">
+                                        <Setter Property="BackgroundColor" Value="Green"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="ERROR">
+                                        <Setter Property="BackgroundColor" Value="Red"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                            
+                            <Border Grid.Column="3" Stroke="#555555" StrokeThickness="4" BackgroundColor="Transparent"/>
+                            <Border Grid.Column="3">
+                                <Label Grid.Column="3"
+                                   Text="{Binding OS, Mode=TwoWay}"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   Margin="5"/>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="SUCCESS">
+                                        <Setter Property="BackgroundColor" Value="Green"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="ERROR">
+                                        <Setter Property="BackgroundColor" Value="Red"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                            
+                            <Border Grid.Column="4" Stroke="#555555" StrokeThickness="4" BackgroundColor="Transparent"/>
+                            <Border Grid.Column="4">
+                                <Label Grid.Column="4"
+                                   Text="{Binding Type, Mode=TwoWay}"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   Margin="5"/>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="SUCCESS">
+                                        <Setter Property="BackgroundColor" Value="Green"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="ERROR">
+                                        <Setter Property="BackgroundColor" Value="Red"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                            
+                            <Border Grid.Column="5" Stroke="#555555" StrokeThickness="4" BackgroundColor="Transparent"/>
+                            <Border Grid.Column="5">
+                                <Label Grid.Column="5"
+                                   Text="{Binding Status, Mode=TwoWay}"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   Margin="5"/>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="SUCCESS">
+                                        <Setter Property="BackgroundColor" Value="Green"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Border"
+                                         Binding="{Binding Status}"
+                                         Value="ERROR">
+                                        <Setter Property="BackgroundColor" Value="Red"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- OVERLAY CON LOTTIE -->
+            <Grid x:Name="LoadingOverlay"
+              BackgroundColor="#80000000"
+              IsVisible="True"
+              Opacity="1">
+                <skia:SKCanvasView x:Name="LottieCanvas"
+                                PaintSurface="OnPaintSurface"
+                                HeightRequest="150"
+                                WidthRequest="150"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+            </Grid>
+
+        </Grid>
+        
+    </Grid>
+
+</ContentPage>
